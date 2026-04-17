@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FDF8EC">
+<meta name="description" content="Eight bits I check when depression comes to byte. A diagnostic — from a guy in a banana suit who's still figuring it out. Leave people better than how you found them.">
+<title>BananaCares — Leave people better than how you found them.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:opsz,wght@9..40,300..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --banana: #FFD23F;
+    --sunflower: #F9A825;
+    --navy: #1A1F2E;
+    --cream: #FDF8EC;
+    --cream-deep: #F7EFD7;
+    --green: #6BAA3A;
+    --red: #E63946;
+    --amber: #FFA630;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'Space Mono', ui-monospace, monospace;
+  }
+
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--navy);
+    background: var(--cream);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.025em; }
+  .display-italic { font-family: var(--font-display); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  .mono { font-family: var(--font-mono); letter-spacing: -0.02em; }
+
+  /* Grain texture overlay */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .grain > * { position: relative; z-index: 2; }
+
+  /* Oversized "8" background motif */
+  .big-eight {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(20rem, 50vw, 44rem);
+    line-height: 0.7;
+    color: var(--banana);
+    opacity: 0.18;
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  /* Marquee */
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-strip {
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--banana);
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(255,210,63,0.2);
+    border-bottom: 1px solid rgba(255,210,63,0.2);
+  }
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 45s linear infinite;
+    gap: 3rem;
+  }
+  .marquee-track > span {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    flex-shrink: 0;
+  }
+  .marquee-track .flower { color: var(--sunflower); margin: 0 1.5rem; font-style: normal; }
+
+  /* Bit tiles */
+  .bit-tile {
+    background: var(--cream-deep);
+    border: 1.5px solid var(--navy);
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.25rem;
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    box-shadow: 4px 4px 0 var(--navy);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    min-height: 180px;
+  }
+  .bit-tile:hover {
+    transform: translateY(-6px) rotate(-0.6deg);
+    box-shadow: 6px 10px 0 var(--navy);
+  }
+  .bit-tile .bit-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+  .bit-tile .bit-icon { font-size: 2.25rem; line-height: 1; }
+  .bit-tile .bit-name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .bit-tile .bit-q {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    opacity: 0.75;
+  }
+
+  /* Drop cap */
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 4.5rem;
+    line-height: 0.85;
+    padding: 0.35rem 0.65rem 0 0;
+    color: var(--sunflower);
+    font-weight: 500;
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    line-height: 1.25;
+    color: var(--navy);
+    letter-spacing: -0.015em;
+    border-left: 3px solid var(--banana);
+    padding-left: 1.25rem;
+  }
+
+  /* Crisis strip */
+  .crisis-strip {
+    background: var(--navy);
+    color: var(--cream);
+    font-size: 0.82rem;
+    padding: 0.65rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid rgba(255,210,63,0.15);
+  }
+  .crisis-strip a { color: var(--banana); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .crisis-strip a:hover { color: #fff; }
+
+  /* Nav */
+  .nav-link {
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.5rem;
+    color: var(--navy);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-link:hover { background: rgba(26,31,46,0.06); }
+  .nav-cta {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--banana); }
+  .nav-cta::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--banana);
+    border-radius: 1px;
+    box-shadow: 0 0 8px var(--banana);
+  }
+
+  /* Pixel divider */
+  .pixel-divider {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    padding: 2rem 0;
+  }
+  .pixel-divider span {
+    width: 10px; height: 10px;
+    background: var(--navy);
+    opacity: 0.3;
+  }
+  .pixel-divider span:nth-child(4) { background: var(--banana); opacity: 1; box-shadow: 0 0 8px rgba(255,210,63,0.6); }
+  .pixel-divider span:nth-child(5) { background: var(--sunflower); opacity: 1; }
+
+  /* Hero visual - sunflower + banana art block */
+  .hero-art {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: linear-gradient(145deg, var(--banana) 0%, var(--sunflower) 55%, #E08E14 100%);
+    border-radius: 1.25rem;
+    border: 2px solid var(--navy);
+    box-shadow: 10px 10px 0 var(--navy);
+    overflow: hidden;
+  }
+  .hero-art::before {
+    content: '🍌';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    font-size: clamp(8rem, 22vw, 16rem);
+    filter: drop-shadow(4px 4px 0 rgba(26,31,46,0.2));
+  }
+  .hero-art::after {
+    content: '🌻';
+    position: absolute;
+    bottom: 10%; right: 8%;
+    font-size: clamp(4rem, 10vw, 7rem);
+    transform: rotate(18deg);
+  }
+  .hero-art .slot-label {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--navy);
+    color: var(--banana);
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.25rem;
+    z-index: 3;
+  }
+  .hero-art .slot-sub {
+    position: absolute;
+    bottom: 1rem; left: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    color: var(--navy);
+    background: var(--cream);
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.25rem;
+    z-index: 3;
+    max-width: 70%;
+  }
+
+  /* Stat section */
+  .stat-section {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-section .big-stat {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 0.95;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    color: var(--banana);
+  }
+  .stat-section .reframe {
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    line-height: 1.55;
+    opacity: 0.85;
+  }
+  .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--banana);
+    background: rgba(255,210,63,0.08);
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgba(255,210,63,0.3);
+    border-radius: 999px;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background: var(--banana);
+    color: var(--navy);
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    border-radius: 999px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid var(--navy);
+    box-shadow: 4px 4px 0 var(--navy);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--navy); }
+  .btn-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--navy); }
+  .btn-secondary {
+    color: var(--navy);
+    font-weight: 500;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 2px solid var(--navy);
+    font-size: 1rem;
+  }
+  .btn-secondary:hover { color: var(--sunflower); border-color: var(--sunflower); }
+
+  /* Section label */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sunflower);
+    font-weight: 700;
+  }
+
+  /* Flower grid placeholders */
+  .flower-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  .flower-cell {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--sunflower), var(--banana) 60%, var(--cream-deep));
+    border-radius: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid var(--navy);
+  }
+  .flower-cell::after {
+    content: '🌻';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+    font-size: clamp(2rem, 6vw, 3rem);
+    filter: saturate(1.1);
+  }
+  .flower-cell:nth-child(1) { --r: -12deg; }
+  .flower-cell:nth-child(2) { --r: 8deg; background: linear-gradient(135deg, #FFD23F, #F9A825); }
+  .flower-cell:nth-child(3) { --r: -4deg; background: linear-gradient(135deg, #F9A825 0%, #E08E14 100%); }
+  .flower-cell:nth-child(4) { --r: 15deg; background: linear-gradient(135deg, #F7EFD7, #FFD23F); }
+  .flower-cell:nth-child(5) { --r: -8deg; background: linear-gradient(135deg, var(--banana), var(--sunflower)); }
+  .flower-cell:nth-child(6) { --r: 12deg; background: linear-gradient(135deg, #E08E14, #F9A825); }
+
+  /* Bit Check modal */
+  .bit-check-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(26,31,46,0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+  }
+  .bit-check-backdrop.active { display: flex; }
+  .bit-check-panel {
+    background: var(--cream);
+    border: 2px solid var(--navy);
+    border-radius: 1.25rem;
+    max-width: 560px;
+    width: 100%;
+    padding: 2rem 1.75rem;
+    position: relative;
+    box-shadow: 10px 10px 0 var(--banana);
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .bit-check-panel .close-btn {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--navy);
+    width: 2rem; height: 2rem;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .bit-check-panel .close-btn:hover { background: rgba(26,31,46,0.1); }
+
+  /* LED panel */
+  .led-panel {
+    display: flex;
+    gap: 0.45rem;
+    justify-content: center;
+    padding: 1rem;
+    background: var(--navy);
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255,210,63,0.2);
+  }
+  .led {
+    width: 18px; height: 18px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  .led.dialed { background: var(--green); border-color: var(--green); box-shadow: 0 0 10px rgba(107,170,58,0.8); }
+  .led.slipping { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 10px rgba(255,166,48,0.8); }
+  .led.off { background: var(--red); border-color: var(--red); box-shadow: 0 0 10px rgba(230,57,70,0.8); }
+  .led.current { outline: 2px solid var(--banana); outline-offset: 2px; animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { outline-color: var(--banana); }
+    50% { outline-color: rgba(255,210,63,0.3); }
+  }
+
+  .bit-check-q {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--navy);
+    margin: 1rem 0 1.5rem;
+  }
+  .bit-check-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sunflower);
+    margin-bottom: 0.5rem;
+  }
+  .bit-check-name {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .answer-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background: var(--cream);
+    border: 1.5px solid var(--navy);
+    border-radius: 0.75rem;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .answer-btn:hover { background: var(--cream-deep); transform: translateX(2px); }
+  .answer-btn .dot { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+  .answer-btn[data-val="dialed"] .dot { background: var(--green); box-shadow: 0 0 8px rgba(107,170,58,0.5); }
+  .answer-btn[data-val="slipping"] .dot { background: var(--amber); box-shadow: 0 0 8px rgba(255,166,48,0.5); }
+  .answer-btn[data-val="off"] .dot { background: var(--red); box-shadow: 0 0 8px rgba(230,57,70,0.5); }
+  .answer-btn .label-strong { font-weight: 600; }
+  .answer-btn .label-sub { font-size: 0.82rem; opacity: 0.65; font-weight: 400; }
+
+  .bit-summary-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .bit-summary-body {
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+  }
+  .bit-summary-highlight {
+    background: var(--cream-deep);
+    border-left: 3px solid var(--banana);
+    padding: 1rem 1.25rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 4rem 1.5rem 2rem;
+  }
+  .footer a { color: var(--banana); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .newsletter-form input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,210,63,0.25);
+    color: var(--cream);
+    padding: 0.9rem 1.1rem;
+    border-radius: 999px 0 0 999px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .newsletter-form input::placeholder { color: rgba(253,248,236,0.5); }
+  .newsletter-form input:focus { border-color: var(--banana); }
+  .newsletter-form button {
+    background: var(--banana);
+    color: var(--navy);
+    border: none;
+    padding: 0.9rem 1.5rem;
+    border-radius: 0 999px 999px 0;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: var(--sunflower); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hide-mobile { display: none; }
+    .hero-art { max-width: 85%; margin: 2rem auto 0; }
+    .flower-grid { grid-template-columns: repeat(3, 1fr); }
+    .big-eight { font-size: clamp(14rem, 60vw, 22rem); }
+  }
+
+  @media (min-width: 768px) {
+    body { font-size: 18px; }
+    .hide-desktop { display: none; }
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* Accessibility focus */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--sunflower);
+    outline-offset: 3px;
+  }
+
+  /* Anchor offset for sticky header */
+  section[id] { scroll-margin-top: 90px; }
+</style>
+</head>
+<body>
+
+<!-- CRISIS STRIP — always visible, sticky top -->
+<div class="crisis-strip" role="banner" aria-label="Crisis resources">
+  <span aria-hidden="true">●</span>
+  <span><strong>988</strong> — Suicide &amp; Crisis Lifeline, 24/7</span>
+  <span aria-hidden="true" class="hide-mobile">·</span>
+  <span class="hide-mobile">Text <strong>HOME</strong> to <strong>741741</strong></span>
+  <a href="#resources">All resources →</a>
+</div>
+
+<!-- NAV -->
+<nav class="w-full px-5 md:px-10 py-5 flex items-center justify-between bg-[color:var(--cream)] sticky top-[41px] md:top-[45px] z-40 border-b border-[rgba(26,31,46,0.08)]">
+  <a href="/" class="flex items-center gap-2.5 no-underline">
+    <span style="font-size:1.6rem;">🍌</span>
+    <span class="display" style="font-size:1.4rem; font-weight:600; letter-spacing:-0.02em;">BananaCares</span>
+  </a>
+  <div class="hidden md:flex items-center gap-1">
+    <a href="#eight-bits" class="nav-link">The 8 Bits</a>
+    <a href="#story" class="nav-link">The Story</a>
+    <a href="#stat" class="nav-link">The Stat</a>
+    <a href="#resources" class="nav-link">Resources</a>
+  </div>
+  <button class="nav-cta" onclick="openBitCheck()">Run the Bit Check</button>
+</nav>
+
+<!-- HERO -->
+<header class="relative grain overflow-hidden" style="padding: 4rem 1.5rem 5rem; min-height: 80vh;">
+  <span class="big-eight" style="top: -4rem; right: -8rem;" aria-hidden="true">8</span>
+
+  <div class="max-w-6xl mx-auto relative z-10 grid md:grid-cols-[1.3fr_1fr] gap-8 md:gap-12 items-center">
+    <div>
+      <div class="section-label mb-5">🌻 A mental health diagnostic</div>
+      <h1 class="display" style="font-size: clamp(2.4rem, 6.5vw, 5rem); line-height: 1.02; letter-spacing: -0.035em; margin-bottom: 1.5rem;">
+        These are the <span class="display-italic" style="color: var(--sunflower);">8&nbsp;bits</span> I check when depression comes to&nbsp;<span style="position: relative; display: inline-block;">byte<span style="position:absolute; bottom:-4px; left:0; right:0; height:8px; background: var(--banana); z-index:-1; opacity: 0.6;"></span></span>.
+      </h1>
+      <p style="font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.5; max-width: 38ch; color: rgba(26,31,46,0.82); margin-bottom: 2rem;">
+        Not a cure. Not a checklist. A diagnostic — from a guy in a banana suit who's still figuring it out.
+      </p>
+      <div class="flex flex-wrap gap-3 items-center">
+        <button class="btn-primary" onclick="openBitCheck()">
+          Run the Bit Check
+          <span aria-hidden="true">→</span>
+        </button>
+        <a href="#story" class="btn-secondary">Read the story</a>
+      </div>
+      <p class="mono" style="margin-top: 2.5rem; font-size: 0.8rem; letter-spacing: 0.05em; opacity: 0.6;">
+        🌻 Leave people better than how you found them.
+      </p>
+    </div>
+
+    <div class="hero-art" role="img" aria-label="BananaCares brand mark — banana and sunflower">
+      <span class="slot-label">Image slot · hero</span>
+      <span class="slot-sub">Swap in: banana suit in the wild (airport, Whataburger, Albertsons)</span>
+    </div>
+  </div>
+</header>
+
+<!-- PIXEL DIVIDER -->
+<div class="pixel-divider" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- 8 BITS PREVIEW -->
+<section id="eight-bits" class="relative py-16 md:py-24 px-5 md:px-10 grain" style="background: var(--cream-deep);">
+  <span class="big-eight" style="top: 20%; left: -14rem; opacity: 0.1;" aria-hidden="true">8</span>
+
+  <div class="max-w-6xl mx-auto relative">
+    <div class="max-w-3xl mb-10 md:mb-14">
+      <div class="section-label mb-4">The framework</div>
+      <h2 class="display" style="font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.25rem;">
+        Eight bits. One&nbsp;<span class="display-italic" style="color:var(--sunflower);">system&nbsp;check.</span>
+      </h2>
+      <p style="font-size: 1.1rem; line-height: 1.55; max-width: 52ch; color: rgba(26,31,46,0.8);">
+        When depression visits, I don't try to fix "depression." It's too big. I run through eight things — and usually one or two of them are off. <strong>That's where the work goes.</strong>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+
+      <a href="the-8-bits.html#community" class="bit-tile">
+        <div class="flex items-start justify-between">
+          <span class="bit-icon">🤝</span>
+          <span class="bit-num">01</span>
+        </div>
+        <div>
+          <div class="bit-name">Community</div>
+          <div class="bit-q">Who have I actually talked to this week?</div>
+        </div>
+      </a>
+
+      <a href="the-8-bits.html#movement" class="bit-tile">
+        <div class="flex items-start justify-between">
+          <span class="bit-icon">🏃</span>
+          <span class="bit-num">02</span>
+        </div>
+        <div>
+          <div class="bit-name">Movement</div>
+          <div class="bit-q">When's the last time I moved my body on purpose?</div>
+        </div>
+      </a>
+
+      <a href="the-8-bits.html#purpose" class="bit-tile">
+        <div class="flex items-start justify-between">
+          <span class="bit-icon">🌟</span>
+          <span class="bit-num">03</span>
+        </div>
+        <div>
+          <div class="bit-name">Purpose</div>
+          <div class="bit-q">Am I doing anything that's bigger than me right now?</div>
+        </div>
+      </a>
+
+      <a href="the-8-bits.html#nutrition" class="bit-tile">
+        <div class="flex items-start justify-between">
+          <span class="bit-icon">🥗</span>
+          <span class="bit-num">04</span>
+        </div>
+        <div>
+          <div class="bit-name">Nutrition</div>
+          <div class="bit-q">Have I eaten real food today, or just fuel?</div>
+        </div>
+      </a>
+
+      <a href="the-8-bits.html#sleep" class="bit-tile">
+        <div class="flex items-start justify-between">
+          <span class="bit-icon">😴</span>
+          <span class="bit-num">05</span>
+        </div>
+        <div>
+          <div class="bit-name">Sleep</div>
+          <div class="bit-q">Am I actually sleeping, or just lying down?</div>
+        </div>
+      </a>
+
+      <a href="the-8-bits.html#support" class="bit-tile">
+        <div class="flex items-start justify-between">
+          <span class="bit-icon">🧠</span>
+          <span class="bit-num">06</span>
+        </div>
+        <div>
+          <div class="bit-name">Support</div>
+          <div class="bit-q">Am I being honest with the people and professionals helping me?</div>
+        </div>
+      </a>
+
+      <a href="the-8-bits.html#substances" class="bit-tile">
+        <div class="flex items-start justify-between">
+          <span class="bit-icon">🍷</span>
+          <span class="bit-num">07</span>
+        </div>
+        <div>
+          <div class="bit-name">Substances</div>
+          <div class="bit-q">What am I using, and is it helping or hiding?</div>
+        </div>
+      </a>
+
+      <a href="the-8-bits.html#play" class="bit-tile">
+        <div class="flex items-start justify-between">
+          <span class="bit-icon">🤡</span>
+          <span class="bit-num">08</span>
+        </div>
+        <div>
+          <div class="bit-name">Play</div>
+          <div class="bit-q">When's the last time I did something absurd, just because?</div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="flex flex-wrap gap-3 items-center mt-10 md:mt-12">
+      <a href="the-8-bits.html" class="btn-primary">See all 8 <span aria-hidden="true">→</span></a>
+      <button class="btn-secondary" onclick="openBitCheck()">Or run the Bit Check</button>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN TEASER -->
+<section id="story" class="relative py-16 md:py-24 px-5 md:px-10">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-[1fr_1.2fr] gap-10 md:gap-16 items-center">
+
+    <div class="order-2 md:order-1">
+      <div class="section-label mb-4">The origin</div>
+      <h2 class="display" style="font-size: clamp(2.2rem, 5.5vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.5rem;">
+        A clown walked into a&nbsp;bar.<br>
+        <span class="display-italic" style="color:var(--sunflower);">I almost didn't.</span>
+      </h2>
+      <p class="dropcap" style="font-size: 1.08rem; line-height: 1.65; margin-bottom: 1.25rem;">
+        In 2016, I almost didn't make it to Burning Man. I was in the pit. One day, I spotted a clown alone at a bar having a drink, and I burst into laughter. It made my entire day. A month later, I wore a banana suit through airports, grocery stores, and across the country for Suicide Awareness Month.
+      </p>
+      <p class="pull-quote" style="margin: 1.75rem 0;">
+        The banana suit cost $14.<br>It keeps on giving.
+      </p>
+      <a href="the-story.html" class="btn-secondary">Read the whole story <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="order-1 md:order-2">
+      <div class="hero-art" style="aspect-ratio: 4/5; background: linear-gradient(165deg, #E08E14, #F9A825 45%, var(--banana));">
+        <span class="slot-label">Image slot · origin</span>
+        <span class="slot-sub">Swap in: clown at the bar photo (used with reverence — the genesis)</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- THE RIPPLE / FLOWERS -->
+<section class="relative py-16 md:py-24 px-5 md:px-10 grain" style="background: var(--banana);">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-[1.2fr_1fr] gap-10 md:gap-14 items-center">
+
+    <div>
+      <div class="section-label mb-4" style="color: var(--navy); opacity: 0.7;">The ripple</div>
+      <h2 class="display" style="font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -0.035em; margin-bottom: 1.5rem;">
+        <span class="mono" style="font-size: 0.95em; font-weight: 700;">4,000+</span><br>
+        sunflowers.<br>
+        <span class="display-italic">One idea.</span>
+      </h2>
+      <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.25rem; max-width: 46ch;">
+        You never truly know what someone is going through. One small gesture can make all the difference. There's a <strong>5% cry rate.</strong> The ripple trickles to the people around them.
+      </p>
+      <p style="font-size: 1.05rem; line-height: 1.6; max-width: 46ch; opacity: 0.82;">
+        When I'm feeling down, I can still find purpose in their joy. Sometimes, it's the only way I've found to survive a week.
+      </p>
+    </div>
+
+    <div class="flower-grid" role="img" aria-label="Sunflower grid — placeholder for candid photos of strangers receiving flowers">
+      <div class="flower-cell"></div>
+      <div class="flower-cell"></div>
+      <div class="flower-cell"></div>
+      <div class="flower-cell"></div>
+      <div class="flower-cell"></div>
+      <div class="flower-cell"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- THE STAT -->
+<section id="stat" class="stat-section">
+  <div class="max-w-5xl mx-auto">
+    <div class="stat-badge mb-8">📊 The Stat · One number worth knowing</div>
+    <div class="grid md:grid-cols-[1.4fr_1fr] gap-10 md:gap-14 items-start">
+      <div>
+        <p class="big-stat">
+          More than half of all gun deaths in the U.S. are&nbsp;<em style="font-family:var(--font-display); font-style: italic; color: var(--sunflower);">suicides.</em>
+        </p>
+      </div>
+      <div>
+        <p class="reframe mb-5">
+          Not homicides. <strong style="color:var(--banana);">Suicides.</strong> If someone you love is struggling and there's a gun in the house, creating distance between them and it — even temporarily — is one of the most protective things you can do.
+        </p>
+        <p class="reframe mb-7">
+          Time and space save lives. Most suicidal crises are time-limited. This is one of the most well-established findings in suicide prevention.
+        </p>
+        <a href="the-stat.html" class="btn-secondary" style="color: var(--banana); border-color: var(--banana);">See more stats <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE TAGLINE -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Leave people better than how you found them.</span>
+    <span class="flower">🌻</span>
+    <span>Leave people better than how you found them.</span>
+    <span class="flower">🍌</span>
+    <span>Leave people better than how you found them.</span>
+    <span class="flower">🌻</span>
+    <span>Leave people better than how you found them.</span>
+    <span class="flower">🍌</span>
+  </div>
+</div>
+
+<!-- RESOURCES STRIP -->
+<section id="resources" class="py-16 md:py-20 px-5 md:px-10" style="background: var(--cream-deep);">
+  <div class="max-w-4xl mx-auto">
+    <div class="section-label mb-4">If you need someone right now</div>
+    <h2 class="display" style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 2rem;">
+      These lines are open. 24&nbsp;hours a&nbsp;day. Every day.
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <a href="tel:988" class="bit-tile" style="min-height: auto; background: var(--cream); text-decoration: none;">
+        <div class="section-label" style="color: var(--green);">Call or text</div>
+        <div class="display" style="font-size: 2.5rem; line-height: 1; color: var(--navy); font-weight: 500;">988</div>
+        <div class="bit-q">Suicide &amp; Crisis Lifeline — 24/7</div>
+      </a>
+      <a href="sms:741741&body=HOME" class="bit-tile" style="min-height: auto; background: var(--cream); text-decoration: none;">
+        <div class="section-label" style="color: var(--green);">Text</div>
+        <div class="display" style="font-size: 2.5rem; line-height: 1; color: var(--navy); font-weight: 500;">HOME → 741741</div>
+        <div class="bit-q">Crisis Text Line</div>
+      </a>
+    </div>
+
+    <p style="margin-top: 2rem; font-size: 0.95rem; opacity: 0.75;">
+      <a href="resources.html" style="color: var(--navy); text-decoration: underline; text-underline-offset: 3px;">Full resource list — organizations, safe messaging, means restriction →</a>
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="grid md:grid-cols-[1.4fr_1fr_1fr] gap-10 md:gap-16 mb-12">
+
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <span style="font-size:2rem;">🍌</span>
+          <span class="display" style="font-size: 1.8rem; font-weight: 600; letter-spacing: -0.02em; color: var(--banana);">BananaCares</span>
+        </div>
+        <p class="display-italic" style="font-size: 1.35rem; line-height: 1.3; color: var(--cream); margin-bottom: 1.5rem; max-width: 28ch;">
+          Leave people better than how you found them. 🌻
+        </p>
+        <p style="font-size: 0.88rem; opacity: 0.7; line-height: 1.6; max-width: 40ch;">
+          A mental health and suicide awareness outreach effort built on lived experience, backed by research, delivered with a sense of humor and a banana suit.
+        </p>
+      </div>
+
+      <div>
+        <div class="section-label mb-4" style="color: var(--banana); opacity: 0.8;">Explore</div>
+        <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.95rem;">
+          <li><a href="the-8-bits.html">The 8 Bits</a></li>
+          <li><a href="the-story.html">The Story</a></li>
+          <li><a href="the-stat.html">The Stat</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="connect.html">Connect</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="section-label mb-4" style="color: var(--banana); opacity: 0.8;">Get a sunflower in your inbox</div>
+        <form class="newsletter-form flex mb-3" onsubmit="event.preventDefault(); this.querySelector('button').textContent='🌻 thanks'; this.querySelector('input').value='';">
+          <input type="email" placeholder="your email" aria-label="email address" required>
+          <button type="submit">Send</button>
+        </form>
+        <p style="font-size: 0.82rem; opacity: 0.6; line-height: 1.5; margin-bottom: 1.5rem;">
+          Occasional long-form writing. No spam, ever.
+        </p>
+        <a href="https://instagram.com/bananacares" target="_blank" rel="noopener" class="mono" style="font-size: 0.82rem; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 0.5rem;">
+          <span>📸</span> @bananacares on Instagram
+        </a>
+      </div>
+
+    </div>
+
+    <!-- In memory of -->
+    <div style="border-top: 1px solid rgba(255,210,63,0.2); padding-top: 2rem; margin-bottom: 2rem;">
+      <p class="display-italic" style="font-size: 0.98rem; text-align: center; opacity: 0.75; line-height: 1.55;">
+        In memory of Uncle Bob, Neil Husvar, and so many more.
+      </p>
+    </div>
+
+    <!-- Crisis reminder -->
+    <div style="background: rgba(255,210,63,0.08); border: 1px solid rgba(255,210,63,0.25); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: center; font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.03em;">
+      <span><strong style="color:var(--banana);">988</strong> — Lifeline</span>
+      <span class="hide-mobile">·</span>
+      <span>Text <strong style="color:var(--banana);">HOME</strong> to <strong style="color:var(--banana);">741741</strong></span>
+      <span class="hide-mobile">·</span>
+      <span>This isn't a crisis resource. Those are.</span>
+    </div>
+
+    <!-- Banana Bytes credit -->
+    <div style="text-align:center; padding:1.5rem 1rem 0; font-size:0.7rem; letter-spacing:0.05em; opacity:0.5; border-top: 1px solid rgba(255,210,63,0.1);">
+      <a href="https://instagram.com/BananaCares" target="_blank" rel="noopener" style="text-decoration:none; color:inherit;">
+        Mockup created by Banana Bytes
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- BIT CHECK MODAL -->
+<div class="bit-check-backdrop" id="bitCheckModal" role="dialog" aria-labelledby="bitCheckTitle" aria-modal="true">
+  <div class="bit-check-panel">
+    <button class="close-btn" onclick="closeBitCheck()" aria-label="Close">✕</button>
+
+    <!-- LED progress panel -->
+    <div class="led-panel" id="ledPanel" aria-label="Progress">
+      <div class="led" data-i="0"></div>
+      <div class="led" data-i="1"></div>
+      <div class="led" data-i="2"></div>
+      <div class="led" data-i="3"></div>
+      <div class="led" data-i="4"></div>
+      <div class="led" data-i="5"></div>
+      <div class="led" data-i="6"></div>
+      <div class="led" data-i="7"></div>
+    </div>
+
+    <!-- Screens -->
+    <div id="screenIntro">
+      <div class="bit-check-label">🌻 The Bit Check</div>
+      <h2 id="bitCheckTitle" class="bit-check-q" style="margin-top: 0.25rem;">Run a quick check on 8 bits.</h2>
+      <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; color: rgba(26,31,46,0.8);">
+        No scores. No judgment. Nothing stored or shared. Just a diagnostic — so you can figure out which bit is off and get to work on that one.
+      </p>
+      <p style="font-size: 0.9rem; line-height: 1.55; margin-bottom: 2rem; color: rgba(26,31,46,0.65);">
+        Takes about 2 minutes. Usually one or two bits are dialed wrong. <strong>That's where the work goes.</strong>
+      </p>
+      <button class="btn-primary" onclick="startCheck()" style="width: 100%; justify-content: center;">
+        Start the Bit Check <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div id="screenBit" style="display:none;">
+      <div class="flex items-center justify-between mb-2" style="flex-wrap: wrap; gap: 0.5rem;">
+        <div class="bit-check-label">Bit <span id="bitNum">1</span> / 8 · <span id="bitName">Community</span></div>
+        <span class="mono" style="font-size: 0.72rem; opacity: 0.5;"><span id="bitEmoji">🤝</span></span>
+      </div>
+      <h3 class="bit-check-q" id="bitQuestion">Who have I actually talked to this week — not texted, talked to?</h3>
+
+      <div class="flex flex-col gap-2.5">
+        <button class="answer-btn" data-val="dialed" onclick="answer('dialed')">
+          <span class="dot"></span>
+          <span>
+            <span class="label-strong">Dialed in</span><br>
+            <span class="label-sub">Solid. Running this bit well.</span>
+          </span>
+        </button>
+        <button class="answer-btn" data-val="slipping" onclick="answer('slipping')">
+          <span class="dot"></span>
+          <span>
+            <span class="label-strong">Slipping</span><br>
+            <span class="label-sub">Been better. Noticing it.</span>
+          </span>
+        </button>
+        <button class="answer-btn" data-val="off" onclick="answer('off')">
+          <span class="dot"></span>
+          <span>
+            <span class="label-strong">Off</span><br>
+            <span class="label-sub">This one's the work right now.</span>
+          </span>
+        </button>
+      </div>
+
+      <button onclick="stepBack()" style="margin-top: 1.5rem; background: none; border: none; font-size: 0.85rem; color: rgba(26,31,46,0.55); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: inherit;" id="backBtn">← back</button>
+    </div>
+
+    <div id="screenSummary" style="display:none;">
+      <div class="bit-check-label">🌻 Your reflection</div>
+      <h3 class="bit-summary-title" id="summaryTitle">Here's what stood out.</h3>
+      <p class="bit-summary-body" id="summaryBody"></p>
+      <div class="bit-summary-highlight" id="summaryHighlight"></div>
+      <p style="font-size: 0.85rem; line-height: 1.55; color: rgba(26,31,46,0.6); margin-bottom: 1.5rem;">
+        Nothing was stored, nothing was shared. This was for you.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="the-8-bits.html" class="btn-primary" style="justify-content: center; flex: 1;">See the 8 Bits <span aria-hidden="true">→</span></a>
+        <button onclick="resetCheck()" class="btn-secondary" style="justify-content: center; flex: 1;">Run it again</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+  // 8 Bits data
+  const BITS = [
+    { name: 'Community', emoji: '🤝', q: 'Who have I actually talked to this week — not texted, talked to?' },
+    { name: 'Movement', emoji: '🏃', q: 'When\'s the last time I moved my body on purpose?' },
+    { name: 'Purpose', emoji: '🌟', q: 'Am I doing anything that\'s bigger than me right now?' },
+    { name: 'Nutrition', emoji: '🥗', q: 'Have I eaten real food today, or just fuel?' },
+    { name: 'Sleep', emoji: '😴', q: 'Am I actually sleeping, or just lying down?' },
+    { name: 'Support', emoji: '🧠', q: 'Am I being honest with the people and professionals helping me?' },
+    { name: 'Substances', emoji: '🍷', q: 'What am I using, and is it helping or hiding?' },
+    { name: 'Play', emoji: '🤡', q: 'When\'s the last time I did something absurd, just because?' }
+  ];
+
+  let currentBit = 0;
+  let answers = new Array(8).fill(null);
+
+  function openBitCheck() {
+    document.getElementById('bitCheckModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    resetCheck();
+  }
+  function closeBitCheck() {
+    document.getElementById('bitCheckModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function resetCheck() {
+    currentBit = 0;
+    answers = new Array(8).fill(null);
+    document.getElementById('screenIntro').style.display = 'block';
+    document.getElementById('screenBit').style.display = 'none';
+    document.getElementById('screenSummary').style.display = 'none';
+    updateLEDs();
+  }
+  function startCheck() {
+    document.getElementById('screenIntro').style.display = 'none';
+    document.getElementById('screenBit').style.display = 'block';
+    renderBit();
+  }
+  function renderBit() {
+    const bit = BITS[currentBit];
+    document.getElementById('bitNum').textContent = currentBit + 1;
+    document.getElementById('bitName').textContent = bit.name;
+    document.getElementById('bitEmoji').textContent = bit.emoji;
+    document.getElementById('bitQuestion').textContent = bit.q;
+    document.getElementById('backBtn').style.display = currentBit > 0 ? 'inline' : 'none';
+    updateLEDs();
+  }
+  function updateLEDs() {
+    document.querySelectorAll('.led').forEach((led, i) => {
+      led.classList.remove('dialed', 'slipping', 'off', 'current');
+      if (answers[i]) led.classList.add(answers[i]);
+      if (i === currentBit && document.getElementById('screenBit').style.display === 'block') led.classList.add('current');
+    });
+  }
+  function answer(val) {
+    answers[currentBit] = val;
+    updateLEDs();
+    setTimeout(() => {
+      if (currentBit < 7) {
+        currentBit++;
+        renderBit();
+      } else {
+        showSummary();
+      }
+    }, 350);
+  }
+  function stepBack() {
+    if (currentBit > 0) {
+      currentBit--;
+      renderBit();
+    }
+  }
+  function showSummary() {
+    document.getElementById('screenBit').style.display = 'none';
+    document.getElementById('screenSummary').style.display = 'block';
+
+    const offBits = answers.map((a, i) => a === 'off' ? BITS[i].name : null).filter(Boolean);
+    const slippingBits = answers.map((a, i) => a === 'slipping' ? BITS[i].name : null).filter(Boolean);
+    const dialedCount = answers.filter(a => a === 'dialed').length;
+
+    let title, body, highlight;
+
+    if (dialedCount === 8) {
+      title = "All 8 dialed.";
+      body = "That's real. If you're still in the pit, that's not failure — that's information.";
+      highlight = "When all 8 are solid and things still feel off, Bit 6 (Support) gets louder. Lifestyle stuff is powerful. Sometimes it's not enough. That's when therapy, meds, and newer treatments earn their keep.";
+    } else if (offBits.length === 0 && slippingBits.length > 0) {
+      title = "A few slipping, nothing off.";
+      const focusList = formatList(slippingBits);
+      body = `${focusList} ${slippingBits.length === 1 ? 'is' : 'are'} where I'd aim attention this week.`;
+      highlight = `Start with the one that feels most doable. That's usually enough. Small moves on a slipping bit beat big moves on a dialed one.`;
+    } else if (offBits.length > 0 && slippingBits.length === 0) {
+      title = offBits.length === 1 ? `${offBits[0]} is the bit.` : `A few bits are off.`;
+      const focusList = formatList(offBits);
+      body = `${focusList} ${offBits.length === 1 ? 'is' : 'are'} the bit${offBits.length === 1 ? '' : 's'} worth your attention right now.`;
+      highlight = `Start with the one that feels most doable — not the one you think you "should" start with. Momentum compounds. Usually fixing one lifts the others.`;
+    } else if (offBits.length > 0 && slippingBits.length > 0) {
+      title = "Here's where the work goes.";
+      const focusList = formatList([...offBits, ...slippingBits]);
+      body = `${focusList} are the bits worth your attention this week.`;
+      highlight = `Start with the one that feels most doable. Not the most urgent. The most doable. Momentum is the currency here — and it compounds.`;
+    } else {
+      title = "You ran the check.";
+      body = "That's not nothing. Noticing is the first bit.";
+      highlight = "Come back and run it again anytime. The bits shift. The check doesn't get old.";
+    }
+
+    document.getElementById('summaryTitle').textContent = title;
+    document.getElementById('summaryBody').textContent = body;
+    document.getElementById('summaryHighlight').textContent = highlight;
+  }
+  function formatList(arr) {
+    if (arr.length === 1) return arr[0];
+    if (arr.length === 2) return `${arr[0]} and ${arr[1]}`;
+    return arr.slice(0, -1).join(', ') + ', and ' + arr[arr.length - 1];
+  }
+
+  // Keyboard: ESC closes modal
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeBitCheck();
+  });
+  // Click backdrop to close
+  document.getElementById('bitCheckModal').addEventListener('click', (e) => {
+    if (e.target.id === 'bitCheckModal') closeBitCheck();
+  });
+</script>
+
+</body>
+</html>
